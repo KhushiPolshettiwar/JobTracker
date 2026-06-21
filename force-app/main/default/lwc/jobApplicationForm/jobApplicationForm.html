@@ -1,0 +1,105 @@
+<template>
+    <lightning-card title = 'Add New Application' icon-name="utility:add">
+        <div class = 'slds-p-arount_medium'>
+
+            <!-- row1 -->
+            <div class="'slds-grid slds-gutters slds-m-bottom_small">
+                <div class="slds-col">
+                    <lightning-input
+                        type="text"
+                        label="Company Name"
+                        value={companyName}
+                        onchange={handleCompanyName}
+                        required>
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input
+                            type="text"
+                            label="Role"
+                            value={role}
+                            onchange={handleRole}
+                            required>
+                    </lightning-input>
+                </div>   
+            </div>
+
+            <!-- row2 -->
+            <div class="'slds-grid slds-gutters slds-m-bottom_small">
+                <div class="slds-col">
+                    <lightning-combobox
+                        label="Status"
+                        value={status}
+                        options={statusOptions}
+                        onchange={handleStatus}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col">
+                    <lightning-input
+                            type="date"
+                            label="Applied Date"
+                            value={appliedDate}
+                            onchange={handleAppliedDate}
+                            required>
+                    </lightning-input>
+                </div>   
+            </div>
+
+            <!-- row3 -->
+            <div class="'slds-grid slds-gutters slds-m-bottom_small">
+                <div class="slds-col">
+                    <lightning-input
+                            type="url"
+                            label="Job URL"
+                            value={jobUrl}
+                            onchange={handleJobUrl}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input
+                            type="number"
+                            label="Expected Salary"
+                            value={expectedSalary}
+                            onchange={handleExpectedSalary}>
+                    </lightning-input>
+                </div>   
+            </div>
+
+            <!-- notes -->
+            <div class="slds-m-bottom_medium">
+                <lightning-textarea
+                    label="Notes"
+                    value={notes}
+                    onchange={handleNotes}>
+                </lightning-textarea>
+            </div>  
+            
+            <!-- successmessage -->
+            <template if:true={showSuccess}>
+                <div class="slds-notify slds-notify_toast slds-theme_success slds-m-bottom_small">
+                    <p>Application saved successfully</p>
+                </div>
+            </template>
+
+            <!-- button -->
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <lightning-button 
+                        label="Save Application"
+                        variant="brand"
+                        onclick={handleSave}>
+                    </lightning-button>
+                </div>
+                <div class="slds-col">
+                    <lightning-button 
+                        variant="Neutral"
+                        label="Clear Form"
+                        onclick={handleClear}>
+                    </lightning-button>
+                </div>
+
+
+            </div>
+        </div>
+    </lightning-card>
+</template>

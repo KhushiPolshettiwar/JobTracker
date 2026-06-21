@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="My Job Applications" icon-name="standard:opportunity">
+        
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error Message -->
+        <template if:true={error}>
+            <div class="slds-p-around_medium">
+                <p style="color:red;">Something went wrong. Please refresh.</p>
+            </div>
+        </template>
+
+        <!-- Application Cards -->
+        <template if:true={applications}>
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters">
+                <template for:each={applications} for:item="app">
+                    <div key={app.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_small">
+                        <lightning-card>
+                            <div class="slds-p-around_medium">
+                                <h2 class="slds-text-heading_small">{app.Company_Name__c}</h2>
+                                <p class="slds-text-color_weak">{app.Role__c}</p>
+                                <br/>
+                                <lightning-badge label={app.Status__c}></lightning-badge>
+                                <p class="slds-m-top_small">Applied: {app.Applied_Date__c}</p>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasApplications}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <p>No applications yet. Start applying!</p>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>
