@@ -28,6 +28,16 @@
                                 <lightning-badge label={app.Status__c}></lightning-badge>
                                 <p class="slds-m-top_small">Applied: {app.Applied_Date__c}</p>
                             </div>
+
+                            <!-- edit and delete -->
+                            <div class="slds-m-top_medium slds-grid slds-gutters">
+                                <div class="slds-col">
+                                    <lightning-button variant="neutral" label="Edit" title="Edit"  onclick={handleEdit} data-id={app.Id}></lightning-button>
+                                </div>
+                                <div class="slds-col">
+                                    <lightning-button variant="destructive" label="Delete" title="Delete"  onclick={handleDelete} data-id={app.Id}></lightning-button>
+                                </div>
+                            </div>
                         </lightning-card>
                     </div>
                 </template>
@@ -41,5 +51,29 @@
             </div>
         </template>
 
+        <!-- Edit Modal -->
+        <template if:true={showEditModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Edit Application</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-input label="Company Name" value={editRecord.Company_Name__c} onchange={handleEditField} data-field="Company_Name__c"></lightning-input>
+                        <lightning-input label="Role" value={editRecord.Role__c} onchange={handleEditField} data-field="Role__c"></lightning-input>
+                        <lightning-combobox label="Status" value={editRecord.Status__c} onchange={handleEditField} data-field="Status__c" options={statusOptions}></lightning-combobox>
+                        <lightning-input type="date" label="Applied Date" value={editRecord.Applied_Date__c} onchange={handleEditField} data-field="Applied_Date__c"></lightning-input>
+                        <lightning-input label="Job URL" value={editRecord.Job_URL__c} onchange={handleEditField} data-field="Job_URL__c"></lightning-input>
+                        <lightning-textarea label="Notes" value={editRecord.Notes__c} onchange={handleEditField} data-field="Notes__c"></lightning-textarea>
+                        <lightning-input label="Expected Salary" type="number" value={editRecord.Expected_Salary__c} onchange={handleEditField} data-field="Expected_Salary__c"></lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral" label="Cancel" onclick={handleEditCancel}></lightning-button>
+                        <lightning-button variant="brand" label="Save Changes" onclick={handleSaveEdit}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
     </lightning-card>
 </template>

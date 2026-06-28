@@ -1,5 +1,8 @@
-import {LightningElement, track} from 'lwc';
+import {LightningElement, track, wire} from 'lwc';
 import {ShowToastEvent} from 'lightning/platformShowToastEvent';
+import { publish, MessageContext } from 'lightning/messageService';
+import ApplicationSaved from '@salesforce/messageChannel/ApplicationSaved__c';
+import saveApplication from '@salesforce/apex/JobApplicationController.saveApplication';
 
 export default class JobApplicationForm extends LightningElement {
 
@@ -11,6 +14,8 @@ export default class JobApplicationForm extends LightningElement {
     @track notes = '';
     @track expectedSalary = '';
     @track showSuccess = '';
+    
+    @wire(MessageContext) messageContext;
     
     get statusOptions(){
         return [
@@ -66,7 +71,11 @@ export default class JobApplicationForm extends LightningElement {
             ));
             console.log('test1');
             this.handleClear();
-            this.dispatchEvent(new CustomEvent('applicationsaved'));
+            
+            // Publish message so the list component knows to refresh
+            publish(this.messageContext, ApplicationSaved, {
+                refresh: true
+            });
             
             
         })

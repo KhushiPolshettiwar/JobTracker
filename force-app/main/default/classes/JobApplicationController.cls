@@ -50,4 +50,32 @@ public with sharing class JobApplicationController {
             return app;
     }
 
+    //method 5 - update an existing job application
+    @AuraEnabled
+    public static Job_Application__c updateApplication(String recordId,
+        String companyName, 
+        String role, 
+        String status, 
+        Date appliedDate, 
+        String jobUrl, 
+        String notes,
+        Decimal expectedSalary){
+        Job_Application__c app = new Job_Application__c();
+        app.Id = recordId;
+        app.Company_Name__c = companyName;
+        app.Role__c = role;
+        app.Status__c = status;
+        app.Applied_Date__c = appliedDate;
+        app.Job_URL__c = jobUrl;
+        app.Notes__c = notes;
+        app.Expected_Salary__c = expectedSalary;
+        update app;
+        return  app; 
+        }
+
+    @AuraEnabled
+    public static void deleteApplication(String recordId){
+        Job_Application__c app = new Job_Application__c(Id = recordId);
+        delete app;
+    }
 }
